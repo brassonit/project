@@ -24,6 +24,7 @@ class SqlAlchemyUserRepository(IUserRepository):
             role=UserRole(model.role),
             is_verified=model.is_verified,
             verification_token=model.verification_token,
+            verification_token_expires_at=model.verification_token_expires_at,
             created_at=model.created_at,
             updated_at=model.updated_at,
             deleted_at=model.deleted_at,
@@ -41,6 +42,7 @@ class SqlAlchemyUserRepository(IUserRepository):
             role=user.role.value,
             is_verified=user.is_verified,
             verification_token=user.verification_token,
+            verification_token_expires_at=user.verification_token_expires_at,
         )
         self.db.add(model)
         self.db.commit()
@@ -70,6 +72,7 @@ class SqlAlchemyUserRepository(IUserRepository):
         model.role = user.role.value
         model.is_verified = user.is_verified
         model.verification_token = user.verification_token
+        model.verification_token_expires_at = user.verification_token_expires_at
         model.updated_at = datetime.now()
         self.db.commit()
         self.db.refresh(model)

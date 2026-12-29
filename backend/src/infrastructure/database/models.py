@@ -38,6 +38,7 @@ class UserModel(Base):
     role = Column(String(20), nullable=False, default="customer")  # customer | admin
     is_verified = Column(Boolean, nullable=False, default=False)
     verification_token = Column(String(255), nullable=True)
+    verification_token_expires_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, nullable=False, default=datetime.now)
     updated_at = Column(DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
     deleted_at = Column(DateTime, nullable=True)  # 회원탈퇴 (soft delete)

@@ -48,14 +48,16 @@ class EmailService:
 
         text_body = (
             "브라소닛 회원가입을 환영합니다.\n\n"
-            "아래 링크를 열어 이메일 인증을 완료해주세요.\n"
+            "아래 링크를 열어 이메일 인증을 완료해주세요. (유효시간 10분)\n"
             f"{verification_url}\n\n"
+            "10분이 지나 링크가 만료된 경우 인증 메일을 재발송해주세요.\n"
             "본인이 요청하지 않았다면 이 메일을 무시하셔도 됩니다."
         )
         html_body = (
             '<div style="font-family:sans-serif;max-width:480px;margin:0 auto;color:#222">'
             '<h2 style="border-bottom:2px solid #000;padding-bottom:10px">이메일 인증</h2>'
-            "<p>브라소닛 회원가입을 환영합니다.<br>아래 버튼을 눌러 이메일 인증을 완료해주세요.</p>"
+            "<p>브라소닛 회원가입을 환영합니다.<br>아래 버튼을 눌러 이메일 인증을 완료해주세요.<br>"
+            '<strong style="color:#c00">유효시간: 10분</strong> (만료 시 재발송 필요)</p>'
             '<p style="text-align:center;margin:32px 0">'
             f'<a href="{verification_url}" style="display:inline-block;background:#000;color:#fff;'
             'padding:14px 28px;text-decoration:none;border-radius:4px;font-weight:bold">이메일 인증하기</a></p>'

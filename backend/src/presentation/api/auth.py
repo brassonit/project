@@ -1,10 +1,13 @@
 """인증 API 라우터"""
 
+import secrets
+from datetime import datetime, timedelta
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from src.application.use_cases.auth.login_user import LoginUser
-from src.application.use_cases.auth.register_user import RegisterUser
+from src.application.use_cases.auth.register_user import VERIFICATION_TOKEN_VALID_MINUTES, RegisterUser
 from src.application.use_cases.auth.update_profile import UpdateProfile
 from src.application.use_cases.auth.verify_email import VerifyEmail
 from src.application.use_cases.auth.withdraw_user import WithdrawUser
@@ -156,6 +159,11 @@ async def resend_verification(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="등록되지 않은 이메일입니다.")
     if user.is_verified:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="이미 인증된 사용자입니다.")
+
+    # 기존 토큰은 10분 제한에 걸려 만료됐을 수 있으므로 새 토큰·유효시간으로 교체
+    user.verification_token = secrets.token_urlsafe(32)
+    user.verification_token_expires_at = datetime.now() + timedelta(minutes=VERIFICATION_TOKEN_VALID_MINUTES)
+    await user_repo.update(user)
 
     email_service = EmailService()
     await email_service.send_verification_email(user.email, user.verification_token)

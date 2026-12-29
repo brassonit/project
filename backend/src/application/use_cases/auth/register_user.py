@@ -2,7 +2,7 @@
 
 import re
 import secrets
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from src.domain.entities.user import User, UserRole
 from src.domain.repositories.user_repository import IUserRepository
@@ -11,6 +11,7 @@ from src.infrastructure.security.password_hasher import PasswordHasher
 
 EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
 MIN_PASSWORD_LENGTH = 8
+VERIFICATION_TOKEN_VALID_MINUTES = 10
 
 
 class RegisterUser:
@@ -49,6 +50,7 @@ class RegisterUser:
             role=UserRole.CUSTOMER,
             is_verified=False,
             verification_token=verification_token,
+            verification_token_expires_at=datetime.now() + timedelta(minutes=VERIFICATION_TOKEN_VALID_MINUTES),
             created_at=datetime.now(),
         )
 
