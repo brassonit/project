@@ -287,6 +287,12 @@
 .mbk { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 100; display: flex; align-items: center; justify-content: center; }
 .modal { background: #fff; width: 400px; max-width: calc(100vw - 40px); padding: 36px; border: 1px solid #ccc; border-radius: 8px; }
 
+/* — lightbox — */
+.lbk { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 300; display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+.lbk img { max-width: 90vw; max-height: 90vh; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.lbx { position: absolute; top: 20px; right: 24px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.15); color: #fff; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.lbx:hover { background: rgba(255, 255, 255, 0.3); }
+
 /* — auth — */
 .mfield { margin-bottom: 14px; }
 .mfield input { width: 100%; border: 1px solid #ccc; border-radius: 8px; padding: 12px 14px; font: inherit; font-size: 14px; box-sizing: border-box; outline: 0; }

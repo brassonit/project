@@ -44,7 +44,7 @@ export default function ArtistDetailPage() {
                     <img
                       src={artist.profile_image_url}
                       alt={artist.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   ) : (
                     <>
@@ -105,7 +105,7 @@ export default function ArtistDetailPage() {
                 <img
                   src={url}
                   alt={`${artist.name} 갤러리 ${i + 1}`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-navy-950/0 group-hover:bg-navy-950/10 transition-colors duration-300" />
               </div>

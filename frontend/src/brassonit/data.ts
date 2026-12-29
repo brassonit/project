@@ -62,6 +62,7 @@ export interface BrShow {
   likes: number
   views: number
   upcoming: boolean
+  sortOrder: number
   intro: string[] // 공연 소개 문단
   videos: ArtistVideo[] // 공연 영상
 }

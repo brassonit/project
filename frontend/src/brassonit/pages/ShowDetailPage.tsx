@@ -11,6 +11,7 @@ export default function ShowDetailPage() {
   const [shared, setShared] = useState(false)
   const [introOpen, setIntroOpen] = useState(false)
   const [vidOpen, setVidOpen] = useState(false)
+  const [lightbox, setLightbox] = useState(false)
   const [introClamped, setIntroClamped] = useState(false)
   const introRef = useRef<HTMLDivElement>(null)
   const sh = shows.find((s) => s.id === showId)
@@ -19,7 +20,15 @@ export default function ShowDetailPage() {
     setShared(false)
     setIntroOpen(false)
     setVidOpen(false)
+    setLightbox(false)
   }, [showId])
+
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setLightbox(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightbox])
 
   // 공연 소개 — 접힌 상태(5줄 clamp)에서 실제로 내용이 넘치는 경우에만 더보기 버튼 노출
   // (데이터가 비동기로 로딩되므로 sh.intro가 채워진 뒤에야 introRef가 DOM에 붙는다 — deps에 포함해 재측정)
@@ -62,9 +71,17 @@ export default function ShowDetailPage() {
         </button>
       </div>
       <div className="dtl dtl2">
-        <div className="simg m0" style={{ aspectRatio: '16/10' }}>
+        <div className="simg m0" style={{ aspectRatio: '16/10', cursor: 'zoom-in' }} onClick={() => setLightbox(true)}>
           <img src={sh.img} alt={sh.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
+        {lightbox && (
+          <div className="lbk" onClick={() => setLightbox(false)}>
+            <button className="lbx" onClick={() => setLightbox(false)}>
+              ✕
+            </button>
+            <img src={sh.img} alt={sh.title} onClick={(e) => e.stopPropagation()} />
+          </div>
+        )}
         <div>
           <div className="kick">BRASSONIT PRODUCTION</div>
           <h1 className="dname">{sh.title}</h1>

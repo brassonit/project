@@ -6,7 +6,7 @@ import { catIdByName } from '../data'
 export default function HomePage() {
   const navigate = useNavigate()
   const { shows, categories } = useBrass()
-  const upcoming = shows.filter((s) => s.upcoming)
+  const topShows = [...shows].sort((a, b) => a.sortOrder - b.sortOrder).slice(0, 6)
   return (
     <section>
       {/* 히어로 — CSS로 그린 어두운 무대 씬 (풀블리드, 조명 애니메이션) */}
@@ -44,7 +44,7 @@ export default function HomePage() {
           </button>
         </div>
         <div className="showg">
-          {upcoming.map((sh) => (
+          {topShows.map((sh) => (
             <ShowCard key={sh.id} show={sh} />
           ))}
         </div>

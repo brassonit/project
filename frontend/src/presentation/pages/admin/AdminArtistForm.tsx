@@ -139,7 +139,7 @@ function ArtistFormInner({ id, isEdit, existing }: FormInnerProps) {
           <label className="block text-sm font-medium text-gray-700 mb-1">프로필 이미지</label>
           <input type="file" accept="image/*" onChange={handleImageUpload} className="text-sm" />
           {form.profile_image_url && (
-            <img src={form.profile_image_url} alt="프로필" className="mt-2 w-32 h-32 object-cover rounded-lg" />
+            <img src={form.profile_image_url} alt="프로필" className="mt-2 w-32 h-32 object-cover object-top rounded-lg" />
           )}
         </div>
 
@@ -150,7 +150,7 @@ function ArtistFormInner({ id, isEdit, existing }: FormInnerProps) {
             <div className="flex gap-2 mt-2 flex-wrap">
               {form.gallery_images.map((url, i) => (
                 <div key={i} className="relative">
-                  <img src={url} alt={`갤러리 ${i + 1}`} className="w-24 h-24 object-cover rounded" />
+                  <img src={url} alt={`갤러리 ${i + 1}`} className="w-24 h-24 object-cover object-top rounded" />
                   <button
                     type="button"
                     onClick={() => removeGalleryImage(i)}

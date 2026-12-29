@@ -21,6 +21,8 @@ export default function ArtistPage() {
   const [pfOpen, setPfOpen] = useState(false)
   const [vidOpen, setVidOpen] = useState(false)
   const [shared, setShared] = useState(false)
+  const [lightbox, setLightbox] = useState(false)
+  const [lbSlide, setLbSlide] = useState(0)
 
   useEffect(() => {
     setSlide(0)
@@ -29,8 +31,17 @@ export default function ArtistPage() {
     setVidOpen(false)
     setShared(false)
     setDetail(null)
+    setLightbox(false)
+    setLbSlide(0)
     if (id) fetchArtistDetail(id).then(setDetail).catch(() => {}) // 조회수 증가 포함
   }, [id])
+
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setLightbox(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightbox])
 
   const cur = detail || artists.find((a) => a.id === id)
 
@@ -86,7 +97,19 @@ export default function ArtistPage() {
       </div>
       <div className="dtl">
         <div className="slider">
-          {n > 0 ? <img src={cur.images[slide % n]} alt={cur.name} /> : <NoImage size={40} />}
+          {n > 0 ? (
+            <img
+              src={cur.images[slide % n]}
+              alt={cur.name}
+              style={{ cursor: 'zoom-in' }}
+              onClick={() => {
+                setLbSlide(slide % n)
+                setLightbox(true)
+              }}
+            />
+          ) : (
+            <NoImage size={40} />
+          )}
           {n > 1 && (
             <>
               <button className="snav" style={{ left: 0 }} onClick={() => setSlide((s) => (s + n - 1) % n)}>
@@ -103,6 +126,38 @@ export default function ArtistPage() {
             </>
           )}
         </div>
+        {lightbox && n > 0 && (
+          <div className="lbk" onClick={() => setLightbox(false)}>
+            <button className="lbx" onClick={() => setLightbox(false)}>
+              ✕
+            </button>
+            <img src={cur.images[lbSlide % n]} alt={cur.name} onClick={(e) => e.stopPropagation()} />
+            {n > 1 && (
+              <>
+                <button
+                  className="snav"
+                  style={{ left: 16 }}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setLbSlide((s) => (s + n - 1) % n)
+                  }}
+                >
+                  <ChevronLeft />
+                </button>
+                <button
+                  className="snav"
+                  style={{ right: 16 }}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setLbSlide((s) => (s + 1) % n)
+                  }}
+                >
+                  <ChevronRight />
+                </button>
+              </>
+            )}
+          </div>
+        )}
         <div>
           <div className="kick">
             {cur.cat} · {cur.sub}

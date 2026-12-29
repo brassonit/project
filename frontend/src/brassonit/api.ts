@@ -40,6 +40,7 @@ interface ShowDto {
   like_count: number
   view_count: number
   is_upcoming: boolean
+  sort_order: number
   lineup: { artist_id: string; artist_name: string | null }[]
   tickets: { label: string; url: string }[]
   videos: VideoItemDto[]
@@ -97,6 +98,7 @@ const toShow = (d: ShowDto): BrShow => {
     likes: d.like_count,
     views: d.view_count,
     upcoming: d.is_upcoming,
+    sortOrder: d.sort_order,
     // 공연 소개 — 빈 줄로 구분된 본문을 문단 배열로
     intro: d.intro.split(/\n\s*\n/).filter((p) => p.trim()),
     videos: d.videos.map((v) => ({ src: v.video_url, title: v.title || '' })),
