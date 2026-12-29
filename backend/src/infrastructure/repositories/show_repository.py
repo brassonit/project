@@ -52,6 +52,7 @@ class SqlAlchemyShowRepository(IShowRepository):
             like_count=model.like_count,
             view_count=model.view_count,
             is_active=model.is_active,
+            sort_order=model.sort_order,
             lineup=[
                 ShowLineup(artist_id=r.ShowLineupModel.artist_id, artist_name=r.name, sort_order=r.ShowLineupModel.sort_order)
                 for r in lineup_rows
@@ -112,6 +113,7 @@ class SqlAlchemyShowRepository(IShowRepository):
         model.intro = show.intro
         model.image_url = show.image_url
         model.is_active = show.is_active
+        model.sort_order = show.sort_order
         model.updated_at = show.updated_at
         self._sync_children(model.id, show)
         self.db.commit()

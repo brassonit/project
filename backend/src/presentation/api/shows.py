@@ -37,6 +37,7 @@ def _to_response(s: Show) -> ShowResponse:
         like_count=s.like_count,
         view_count=s.view_count,
         is_active=s.is_active,
+        sort_order=s.sort_order,
         is_upcoming=s.is_upcoming(),
         lineup=[LineupItem(artist_id=lu.artist_id, artist_name=lu.artist_name) for lu in s.lineup],
         tickets=[TicketItem(label=t.label, url=t.url) for t in s.tickets],
@@ -118,6 +119,8 @@ async def update_show(
         show.videos = [ShowVideo(video_url=v.video_url, title=v.title) for v in request.videos]
     if request.is_active is not None:
         show.is_active = request.is_active
+    if request.sort_order is not None:
+        show.sort_order = request.sort_order
     try:
         return _to_response(await repo.update(show))
     except ValueError as e:

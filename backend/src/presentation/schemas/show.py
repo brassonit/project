@@ -46,6 +46,7 @@ class ShowUpdate(BaseModel):
     tickets: Optional[list[TicketItem]] = None
     videos: Optional[list[ShowVideoItem]] = None
     is_active: Optional[bool] = None
+    sort_order: Optional[int] = None
 
 
 class ShowResponse(BaseModel):
@@ -60,6 +61,7 @@ class ShowResponse(BaseModel):
     like_count: int
     view_count: int
     is_active: bool
+    sort_order: int
     is_upcoming: bool
     lineup: list[LineupItem]
     tickets: list[TicketItem]
